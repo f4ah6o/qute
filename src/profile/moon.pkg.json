@@ -1,7 +1,0 @@
-{
-  "import": [
-    "moonbitlang/core/json",
-    "f4ah6o/qute/ir",
-    "f4ah6o/qute/verifier"
-  ]
-}
