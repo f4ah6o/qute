@@ -1,0 +1,9 @@
+{
+  "schema": "qute.ir.v1",
+  "engine_revision": "node.mbt@363cdf7d735fbfe5a314efd5183c2b4f771be67c",
+  "opcode_table_sha256": "not-a-sha256",
+  "build_flags_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "target_abi": "x86_64-unknown-linux-gnu",
+  "bytecode_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "functions": []
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f4ah6o/qute/schemas/qute.ir.v1.schema.json",
+  "title": "qute.ir.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "engine_revision",
+    "opcode_table_sha256",
+    "build_flags_sha256",
+    "target_abi",
+    "bytecode_sha256",
+    "functions"
+  ],
+  "properties": {
+    "schema": { "const": "qute.ir.v1" },
+    "engine_revision": { "type": "string", "minLength": 1 },
+    "opcode_table_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "build_flags_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "target_abi": { "type": "string", "minLength": 1 },
+    "bytecode_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "function_path",
+          "arg_count",
+          "local_count",
+          "flags",
+          "constant_pool",
+          "instructions"
+        ],
+        "properties": {
+          "function_path": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer", "minimum": 0 }
+          },
+          "arg_count": { "type": "integer", "minimum": 0 },
+          "local_count": { "type": "integer", "minimum": 0 },
+          "flags": {
+            "type": "object",
+            "required": [
+              "is_strict",
+              "is_constructor",
+              "is_async",
+              "is_generator",
+              "has_arguments",
+              "has_eval",
+              "uses_this",
+              "has_captured_vars",
+              "has_tdz",
+              "has_rest_param",
+              "has_default_param"
+            ],
+            "properties": {
+              "is_strict": { "type": "boolean" },
+              "is_constructor": { "type": "boolean" },
+              "is_async": { "type": "boolean" },
+              "is_generator": { "type": "boolean" },
+              "has_arguments": { "type": "boolean" },
+              "has_eval": { "type": "boolean" },
+              "uses_this": { "type": "boolean" },
+              "has_captured_vars": { "type": "boolean" },
+              "has_tdz": { "type": "boolean" },
+              "has_rest_param": { "type": "boolean" },
+              "has_default_param": { "type": "boolean" }
+            }
+          },
+          "constant_pool": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "enum": ["i32", "f64", "string", "other"] }
+              }
+            }
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["pc", "op"],
+              "properties": {
+                "pc": { "type": "integer", "minimum": 0 },
+                "op": { "type": "string", "minLength": 1 },
+                "operands": {
+                  "type": "array",
+                  "items": { "type": ["integer", "string"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

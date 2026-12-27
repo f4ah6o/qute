@@ -1,6 +1,11 @@
 const assert = require('node:assert/strict')
 const { execFileSync } = require('node:child_process')
 
+if (!process.argv[2]) {
+  console.error('usage: node compare.cjs <check-binary>')
+  process.exit(2)
+}
+
 function mix(a, b, n) {
   const x = (a + b) | 0
   return (x << n) | (x >>> -n)
@@ -39,4 +44,4 @@ assert.equal(lines.length, expected.length)
 for (const [i, value] of expected.entries()) {
   assert.equal(lines[i], String(value), 'mix input ' + inputs[i])
 }
-console.log('PASS: ' + lines.length + ' integer cases')
+console.log('PASS: ' + lines.length + ' integer cases (hand-written C)')
