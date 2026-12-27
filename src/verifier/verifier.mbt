@@ -1,11 +1,13 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum ValType {
   I32
   U32
   PendingInt53
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum VerifiedOp {
   AssignArg(Int, Int)
   AssignConst(Int, Int)
@@ -21,9 +23,10 @@ pub(all) enum VerifiedOp {
   SubWrap(Int, Int, Int)
   NegWrap(Int, Int)
   ReturnI32(Int)
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct VerifiedFunction {
   function_index : Int
   function_path : Array[Int]
@@ -31,9 +34,10 @@ pub(all) struct VerifiedFunction {
   local_count : Int
   temp_count : Int
   ops : Array[VerifiedOp]
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct SelectionEntry {
   function_path : Array[Int]
   eligible : Bool
@@ -41,13 +45,14 @@ pub(all) struct SelectionEntry {
   reason : String
   instruction_count : Int
   arg_count : Int
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct VerifyModuleResult {
   verified : Array[VerifiedFunction]
   selections : Array[SelectionEntry]
-} derive(Show, Eq)
+}
 
 ///|
 fn check_flags(flags : @ir.FunctionFlags) -> String? {

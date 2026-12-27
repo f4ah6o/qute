@@ -1,13 +1,15 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct EngineProvenance {
   engine_revision : String
   opcode_table_sha256 : String
   build_flags_sha256 : String
   target_abi : String
   bytecode_sha256 : String
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct FunctionFlags {
   is_strict : Bool
   is_constructor : Bool
@@ -20,30 +22,34 @@ pub(all) struct FunctionFlags {
   has_tdz : Bool
   has_rest_param : Bool
   has_default_param : Bool
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum ConstValue {
   I32(Int)
   F64(Double)
   Str(String)
   Other(String)
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum Operand {
   IntOp(Int)
   StrOp(String)
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Instruction {
   pc : Int
   op : String
   operands : Array[Operand]
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct IrFunction {
   function_path : Array[Int]
   arg_count : Int
@@ -51,14 +57,15 @@ pub(all) struct IrFunction {
   flags : FunctionFlags
   constant_pool : Array[ConstValue]
   instructions : Array[Instruction]
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct IrModule {
   schema : String
   provenance : EngineProvenance
   functions : Array[IrFunction]
-} derive(Show, Eq)
+}
 
 ///|
 pub fn is_valid_sha256_hex(s : String) -> Bool {
@@ -76,7 +83,7 @@ pub fn is_valid_sha256_hex(s : String) -> Bool {
 
 ///|
 pub fn format_function_path(path : Array[Int]) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder()
   sb.write_string("[")
   for i = 0; i < path.length(); i = i + 1 {
     if i > 0 {
@@ -421,7 +428,7 @@ pub fn parse_ir_module(input : String) -> Result[IrModule, String] {
         Err(e) => return Err(e)
       }
       let functions : Array[IrFunction] = []
-      let seen_paths : Map[String, Bool] = {}
+      let seen_paths : Map[String, Bool] = Map([])
       match obj.get("functions") {
         Some(Array(arr)) =>
           for i = 0; i < arr.length(); i = i + 1 {
@@ -464,7 +471,7 @@ fn json_str(s : String) -> String {
 
 ///|
 pub fn emit_ir_module_json(m : IrModule) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder()
   sb.write_string("{\n")
   sb.write_string("  \"schema\": " + json_str(m.schema) + ",\n")
   sb.write_string("  \"engine_revision\": " + json_str(m.provenance.engine_revision) + ",\n")

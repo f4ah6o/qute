@@ -1,13 +1,15 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct ProfileSample {
   function_path : Array[Int]
   calls : Int64
   self_time_ns : Int64
   guard_hits : Int64
   guard_misses : Int64
-} derive(Show, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct WorkloadProfile {
   schema : String
   workload : String
@@ -15,7 +17,7 @@ pub(all) struct WorkloadProfile {
   note : String
   baseline_self_time_ns : Int64
   samples : Array[ProfileSample]
-} derive(Show, Eq)
+}
 
 ///|
 fn parse_non_neg_i64(obj : Map[String, Json], key : String) -> Result[Int64, String] {
@@ -144,8 +146,8 @@ pub fn aggregate_p0_report(
   prof : WorkloadProfile,
 ) -> String {
   let ver = @verifier.verify_module(m)
-  let sel_map : Map[String, @verifier.SelectionEntry] = {}
-  let reason_counts : Map[String, Int] = {}
+  let sel_map : Map[String, @verifier.SelectionEntry] = Map([])
+  let reason_counts : Map[String, Int] = Map([])
   for i = 0; i < ver.selections.length(); i = i + 1 {
     let e = ver.selections[i]
     sel_map.set(@ir.format_function_path(e.function_path), e)
@@ -216,7 +218,7 @@ pub fn aggregate_p0_report(
   })
 
   let top_limit = if sorted.length() < 20 { sorted.length() } else { 20 }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder()
   sb.write_string("{\n")
   sb.write_string("  \"schema\": \"qute.p0_report.v1\",\n")
   sb.write_string("  \"workload\": " + jstr(prof.workload) + ",\n")
