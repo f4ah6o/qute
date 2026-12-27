@@ -1,0 +1,13 @@
+{
+  "is-main": true,
+  "supported-targets": ["native"],
+  "native-stub": ["io_stub.c"],
+  "import": [
+    "moonbitlang/core/env",
+    "moonbitlang/core/encoding/utf8",
+    "f4ah6o/qute/ir",
+    "f4ah6o/qute/verifier",
+    "f4ah6o/qute/codegen",
+    "f4ah6o/qute/profile"
+  ]
+}
