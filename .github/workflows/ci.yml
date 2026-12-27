@@ -1,0 +1,49 @@
+name: qute CI
+
+on:
+  push:
+    branches: [main, "gemini/**"]
+  pull_request:
+
+jobs:
+  verify-linux-x86-64:
+    name: MoonBit P0/P1 + C11 Differential & UBSan (GCC & Clang, sh & dash)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compilers and POSIX dash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc clang dash
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install MoonBit CLI
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Hand-written C11 differential test (GCC + UBSan via sh, Clang + UBSan via dash)
+        run: |
+          gcc --version | head -n 1
+          clang --version | head -n 1
+          node --version
+          CC=gcc sh tests/mix/run.sh
+          CC=clang dash tests/mix/run.sh
+
+      - name: MoonBit check, unit tests, and release build
+        run: |
+          moon version
+          moon check --target native
+          moon test --target native
+          moon build --target native --release
+
+      - name: MoonBit P1 generated C11 differential, negative fixtures, and 2x determinism (GCC + sh)
+        run: CC=gcc sh tests/p1/run.sh
+
+      - name: MoonBit P1 generated C11 differential, negative fixtures, and 2x determinism (Clang + dash)
+        run: CC=clang dash tests/p1/run.sh

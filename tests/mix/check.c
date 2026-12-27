@@ -16,7 +16,10 @@ static int32_t mix(int32_t a, int32_t b, int32_t n) {
 
 int main(void) {
     int32_t a, b, n;
-    while (scanf("%" SCNd32 " %" SCNd32 " %" SCNd32, &a, &b, &n) == 3)
+    int rc;
+    while ((rc = scanf("%" SCNd32 " %" SCNd32 " %" SCNd32, &a, &b, &n)) == 3)
         printf("%" PRId32 "\n", mix(a, b, n));
-    return ferror(stdin) || ferror(stdout);
+    if (rc != EOF || !feof(stdin) || ferror(stdin) || fflush(stdout) == EOF || ferror(stdout))
+        return 1;
+    return 0;
 }

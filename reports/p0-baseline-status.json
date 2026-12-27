@@ -1,0 +1,63 @@
+{
+  "schema": "qute.p0_baseline_status.v1",
+  "pinned_node_mbt_main": "363cdf7d735fbfe5a314efd5183c2b4f771be67c",
+  "pinned_quickjs": "justjavac/quickjs 0.2.4 (QuickJS 2026-06-04 patched)",
+  "note": "Real-environment profiling requires node.mbt extraction/profiling adapter hooks, which are deferred until node.mbt-R011 (#36/#37) merges and is coordinated with the node.mbt owner. Unexecuted workloads are explicitly marked NOT_RUN.",
+  "workloads": [
+    {
+      "name": "semver",
+      "tier": "primary",
+      "status": "NOT_RUN",
+      "baseline_self_time_ns": null,
+      "eligible_function_rate": null,
+      "eligible_time_rate": null,
+      "type_guard_hit_rate": null,
+      "hot_top20": [],
+      "exclusion_reasons": []
+    },
+    {
+      "name": "acorn",
+      "tier": "primary",
+      "status": "NOT_RUN",
+      "baseline_self_time_ns": null,
+      "eligible_function_rate": null,
+      "eligible_time_rate": null,
+      "type_guard_hit_rate": null,
+      "hot_top20": [],
+      "exclusion_reasons": []
+    },
+    {
+      "name": "marked",
+      "tier": "primary",
+      "status": "NOT_RUN",
+      "baseline_self_time_ns": null,
+      "eligible_function_rate": null,
+      "eligible_time_rate": null,
+      "type_guard_hit_rate": null,
+      "hot_top20": [],
+      "exclusion_reasons": []
+    },
+    {
+      "name": "tsc",
+      "tier": "optional",
+      "status": "NOT_RUN",
+      "baseline_self_time_ns": null,
+      "eligible_function_rate": null,
+      "eligible_time_rate": null,
+      "type_guard_hit_rate": null,
+      "hot_top20": [],
+      "exclusion_reasons": []
+    },
+    {
+      "name": "prettier",
+      "tier": "optional",
+      "status": "NOT_RUN",
+      "baseline_self_time_ns": null,
+      "eligible_function_rate": null,
+      "eligible_time_rate": null,
+      "type_guard_hit_rate": null,
+      "hot_top20": [],
+      "exclusion_reasons": []
+    }
+  ]
+}
